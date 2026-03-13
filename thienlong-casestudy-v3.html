@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thiên Long Group – Chiến Lược Sản Phẩm</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:       #1558A8;
+  --blue-soft:  #3B7DD8;
+  --blue-pale:  #EDF4FD;
+  --blue-line:  #C8DEFA;
+  --teal:       #009688;
+  --teal-pale:  #E4F4F2;
+  --teal-line:  #A8DDD8;
+  --green:      #2E9E58;
+  --green-pale: #E8F7EE;
+  --bg:         #F6F9FD;
+  --white:      #FFFFFF;
+  --gray-50:    #F9FBFE;
+  --gray-100:   #EFF3FA;
+  --gray-200:   #DDE6F2;
+  --gray-300:   #C2D2E8;
+  --text-dark:  #0F2A4E;
+  --text-mid:   #2C4F7C;
+  --text-soft:  #6B8BB5;
+  --border:     rgba(21,88,168,0.08);
+  --shadow-xs:  0 1px 6px rgba(21,88,168,0.06);
+  --shadow-sm:  0 3px 16px rgba(21,88,168,0.08);
+  --shadow-md:  0 8px 32px rgba(21,88,168,0.11);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--bg);color:var(--text-dark);overflow-x:hidden;line-height:1.6;}
+
+/* TOP STRIPE */
+.top-stripe{height:4px;background:linear-gradient(90deg,#1558A8 0%,#009688 55%,#2E9E58 100%);}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--gray-200);padding:0 64px;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-xs);}
+.nav-left{display:flex;align-items:center;gap:14px;}
+.nav-logo-mark{width:38px;height:38px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;color:white;font-size:15px;font-weight:900;letter-spacing:-1px;}
+.nav-brand{font-size:15px;font-weight:800;color:var(--text-dark);}
+.nav-sub{font-size:11px;color:var(--text-soft);}
+.nav-right{display:flex;gap:8px;}
+.nav-pill{background:var(--blue-pale);border:1px solid var(--blue-line);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--blue);letter-spacing:.8px;}
+.nav-pill.teal{background:var(--teal-pale);border-color:var(--teal-line);color:var(--teal);}
+
+/* HERO */
+.hero{background:var(--white);padding:60px 64px 0;border-bottom:1px solid var(--gray-200);}
+.hero-grid{max-width:720px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--blue-pale);border:1px solid var(--blue-line);border-radius:4px;padding:5px 14px;font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;}
+.hero-eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--blue);display:inline-block;}
+.hero-title{font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:900;color:var(--text-dark);line-height:1.18;margin-bottom:18px;}
+.hero-title em{font-style:normal;color:var(--blue);}
+.hero-title .accent{color:var(--teal);}
+.hero-desc{font-size:15px;color:var(--text-mid);line-height:1.75;max-width:540px;margin-bottom:36px;}
+.hero-meta-row{display:flex;gap:36px;padding:22px 0;border-top:1px solid var(--gray-200);}
+.hero-meta-item .lbl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-soft);margin-bottom:3px;}
+.hero-meta-item .val{font-size:13px;font-weight:600;color:var(--text-mid);}
+.hero-visual{align-self:stretch;display:flex;flex-direction:column;}
+.hero-img-main{width:100%;height:280px;object-fit:cover;border-radius:14px 14px 0 0;display:block;}
+.hero-img-caption{background:var(--blue);color:white;padding:12px 20px;border-radius:0 0 14px 14px;font-size:12px;font-weight:600;}
+.hero-img-caption span{opacity:.65;font-weight:400;}
+
+/* STATS BAR */
+.stats-bar{background:var(--blue);padding:0 64px;}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-col{padding:26px 20px;text-align:center;border-right:1px solid rgba(255,255,255,0.12);}
+.stat-col:last-child{border-right:none;}
+.stat-num{font-size:1.9rem;font-weight:900;color:white;line-height:1;margin-bottom:4px;}
+.stat-num sup{font-size:.95rem;vertical-align:super;}
+.stat-chg{display:inline-flex;align-items:center;gap:3px;background:rgba(255,255,255,0.12);border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700;color:#A8F0E8;margin-bottom:5px;}
+.stat-lbl{font-size:11px;color:rgba(255,255,255,0.55);}
+
+/* SECTION */
+section.content{padding:68px 64px;}
+section.content.alt{background:var(--white);}
+.sec-header{margin-bottom:48px;}
+.sec-part{display:inline-flex;align-items:center;gap:8px;border-left:3px solid var(--blue);padding-left:12px;margin-bottom:10px;}
+.sec-part .num{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:1.5px;text-transform:uppercase;}
+.sec-title{font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:900;color:var(--text-dark);line-height:1.2;margin-bottom:10px;}
+.sec-desc{font-size:14.5px;color:var(--text-soft);max-width:620px;line-height:1.7;}
+
+/* ACCORDION */
+.acc-list{display:flex;flex-direction:column;gap:10px;}
+.acc{background:var(--white);border:1px solid var(--gray-200);border-radius:14px;overflow:hidden;transition:box-shadow .25s,border-color .25s;}
+.acc:hover{box-shadow:var(--shadow-sm);border-color:var(--blue-line);}
+.acc.open{box-shadow:var(--shadow-md);border-color:var(--blue-line);}
+.acc-head{display:flex;align-items:center;gap:16px;padding:20px 26px;cursor:pointer;user-select:none;}
+.acc-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:var(--blue-pale);}
+.acc-icon.teal{background:var(--teal-pale);}
+.acc-icon.green{background:var(--green-pale);}
+.acc-text{flex:1;}
+.acc-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue);margin-bottom:3px;}
+.acc-label.teal{color:var(--teal);}
+.acc-label.green{color:var(--green);}
+.acc-title{font-size:15px;font-weight:800;color:var(--text-dark);margin-bottom:2px;}
+.acc-hint{font-size:12.5px;color:var(--text-soft);}
+.acc-toggle{width:28px;height:28px;border-radius:50%;background:var(--gray-100);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-soft);transition:transform .3s,background .2s;flex-shrink:0;}
+.acc.open .acc-toggle{transform:rotate(180deg);background:var(--blue-pale);color:var(--blue);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.4,0,.2,1);}
+.acc.open .acc-body{max-height:4000px;}
+.acc-inner{padding:0 26px 26px;border-top:1px solid var(--gray-100);padding-top:22px;}
+.acc-inner p{font-size:14.5px;color:var(--text-mid);line-height:1.85;margin-bottom:14px;}
+.acc-inner p:last-child{margin-bottom:0;}
+.acc-inner h5{font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-soft);margin:22px 0 10px;display:flex;align-items:center;gap:8px;}
+.acc-inner h5::after{content:'';flex:1;height:1px;background:var(--gray-200);}
+
+/* CALLOUT */
+.callout{border-left:3px solid var(--blue);background:var(--blue-pale);border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;font-size:14px;color:var(--text-mid);line-height:1.7;}
+.callout.teal{border-color:var(--teal);background:var(--teal-pale);}
+.callout.green{border-color:var(--green);background:var(--green-pale);}
+.callout strong{color:var(--text-dark);}
+
+/* TAGS */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.tag{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;background:var(--blue-pale);color:var(--blue);border:1px solid var(--blue-line);}
+.tag.teal{background:var(--teal-pale);color:var(--teal);border-color:var(--teal-line);}
+.tag.green{background:var(--green-pale);color:var(--green);border-color:#A8DDB8;}
+
+/* MINI KPI */
+.mini-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
+.mini-kpi{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:10px;padding:14px;text-align:center;}
+.mini-kpi .n{font-size:1.5rem;font-weight:900;color:var(--blue);line-height:1;margin-bottom:3px;}
+.mini-kpi .n.teal{color:var(--teal);}
+.mini-kpi .l{font-size:11px;color:var(--text-soft);line-height:1.4;}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px;border-radius:10px;overflow:hidden;}
+.data-table thead tr{background:var(--blue);}
+.data-table th{padding:11px 14px;color:white;text-align:left;font-size:11px;font-weight:700;letter-spacing:.5px;}
+.data-table td{padding:11px 14px;border-bottom:1px solid var(--gray-200);color:var(--text-mid);vertical-align:top;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:nth-child(even) td{background:var(--gray-50);}
+
+/* BRAND ROW */
+.brand-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0;}
+.brand-box{background:var(--white);border:1px solid var(--gray-200);border-radius:12px;padding:18px 12px;text-align:center;transition:all .25s;}
+.brand-box:hover{border-color:var(--blue-line);box-shadow:var(--shadow-sm);transform:translateY(-2px);}
+.brand-box .b-ico{font-size:26px;margin-bottom:8px;display:block;}
+.brand-box .b-name{font-size:13px;font-weight:800;color:var(--text-dark);margin-bottom:3px;}
+.brand-box .b-seg{font-size:11px;color:var(--text-soft);line-height:1.3;}
+
+/* KPI STRIP */
+.kpi-strip{background:linear-gradient(135deg,#0E4A96 0%,#1558A8 45%,#007B6E 100%);padding:64px;}
+.kpi-strip-head{margin-bottom:40px;}
+.kpi-strip-head .sec-title{color:white;}
+.kpi-strip-head .sec-desc{color:rgba(255,255,255,0.6);}
+.kpi-strip-head .sec-part .num{color:#8FCFFF;}
+.kpi-strip-head .sec-part{border-left-color:#8FCFFF;}
+.kpi-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.kpi-card{background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.13);border-radius:14px;padding:26px 22px;transition:background .25s;}
+.kpi-card:hover{background:rgba(255,255,255,0.14);}
+.kpi-card .k-ico{font-size:26px;margin-bottom:12px;}
+.kpi-card .k-num{font-size:2rem;font-weight:900;color:white;line-height:1;margin-bottom:6px;}
+.kpi-card .k-num span{font-size:1rem;color:#A8F0E8;}
+.kpi-card .k-badge{display:inline-flex;align-items:center;gap:4px;background:rgba(168,240,232,0.15);border-radius:8px;padding:3px 10px;font-size:11px;font-weight:700;color:#A8F0E8;margin-bottom:10px;}
+.kpi-card .k-lbl{font-size:13px;color:rgba(255,255,255,0.55);line-height:1.5;}
+
+/* CONCLUSION */
+.conclu-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;}
+.conclu-box{background:var(--white);border:1px solid var(--gray-200);border-radius:14px;padding:28px;}
+.conclu-box.teal-box{background:var(--teal-pale);border-color:var(--teal-line);}
+.conclu-box h4{font-size:15px;font-weight:800;color:var(--text-dark);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.conclu-box ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.conclu-box ul li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--text-mid);line-height:1.65;}
+.conclu-box ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);flex-shrink:0;margin-top:7px;}
+
+/* FOOTER */
+footer{background:var(--text-dark);padding:36px 64px;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:28px;}
+footer .f-brand{color:white;font-size:14px;font-weight:700;}
+footer .f-sub{color:rgba(255,255,255,0.4);font-size:12px;margin-top:3px;}
+.f-members{flex-shrink:0;}
+.f-members-label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:10px;}
+.f-members-list{display:flex;flex-wrap:wrap;gap:6px;max-width:420px;}
+.f-members-list span{font-size:12px;color:rgba(255,255,255,0.6);background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:4px 12px;white-space:nowrap;}
+
+/* FADE ANIMATION */
+.fade{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease;}
+.fade.in{opacity:1;transform:none;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+.hero-eyebrow{animation:fadeUp .5s ease both;}
+.hero-title{animation:fadeUp .5s .08s ease both;}
+.hero-desc{animation:fadeUp .5s .16s ease both;}
+.hero-meta-row{animation:fadeUp .5s .24s ease both;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav,section.content,.kpi-strip,.team-section,footer{padding-left:24px;padding-right:24px;}
+  .stats-bar{padding:0 24px;}
+  .hero{padding:40px 24px 0;}
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .kpi-cards{grid-template-columns:1fr 1fr;}
+  .brand-row{grid-template-columns:repeat(3,1fr);}
+  .conclu-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:repeat(2,1fr);}
+  .prod-gallery{grid-template-columns:repeat(2,1fr);}
+  .mini-kpi-row{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-stripe"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-left">
+    <div class="nav-logo-mark">TL</div>
+    <div>
+      <div class="nav-brand">THIÊN LONG GROUP</div>
+      <div class="nav-sub">Báo cáo Case Study · Quản trị Marketing</div>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-pill">NHÓM 4</div>
+    <div class="nav-pill teal">26D1MAR50301803</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow"><span></span>Case Study · Phân tích chiến lược</div>
+      <h1 class="hero-title">
+        Thiên Long đã sử dụng<br>
+        <em>Chiến Lược Sản Phẩm</em><br>
+        như thế nào để tạo<br>
+        <span class="accent">Lợi Thế Cạnh Tranh?</span>
+      </h1>
+      <p class="hero-desc">Phân tích toàn diện chiến lược sản phẩm của Tập đoàn Thiên Long — từ mô hình 3 cấp độ Kotler, thiết kế &amp; bao bì, hệ sinh thái thương hiệu đến chiến lược mở rộng toàn cầu.</p>
+      <div class="hero-meta-row">
+        <div class="hero-meta-item"><div class="lbl">Trường</div><div class="val">ĐH Kinh tế TP.HCM</div></div>
+        <div class="hero-meta-item"><div class="lbl">Giảng viên</div><div class="val">PGS.TS Từ Văn Bình</div></div>
+        <div class="hero-meta-item"><div class="lbl">Môn học</div><div class="val">Quản trị Marketing</div></div>
+        <div class="hero-meta-item"><div class="lbl">Ngày</div><div class="val">13/03/2026</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-col">
+      <div class="stat-num">3.759<sup>tỷ</sup></div>
+      <div class="stat-chg">▲ 8.6%</div>
+      <div class="stat-lbl">Doanh thu thuần 2024</div>
+    </div>
+    <div class="stat-col">
+      <div class="stat-num">461<sup>tỷ</sup></div>
+      <div class="stat-chg">▲ 28.6%</div>
+      <div class="stat-lbl">Lợi nhuận sau thuế</div>
+    </div>
+    <div class="stat-col">
+      <div class="stat-num">74<sup>QG</sup></div>
+      <div class="stat-chg">Xuất khẩu</div>
+      <div class="stat-lbl">Quốc gia &amp; vùng lãnh thổ</div>
+    </div>
+    <div class="stat-col">
+      <div class="stat-num">60–65<sup>%</sup></div>
+      <div class="stat-chg">Dẫn đầu</div>
+      <div class="stat-lbl">Thị phần bút viết nội địa</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PHẦN 1 ══ -->
+<section class="content alt">
+  <div class="sec-header fade">
+    <div class="sec-part"><span class="num">Phần 01 · Tổng quan</span></div>
+    <h2 class="sec-title">Doanh Nghiệp &amp; Vị Thế Cạnh Tranh</h2>
+    <p class="sec-desc">Thiên Long — hơn 40 năm kiến tạo thương hiệu văn phòng phẩm số 1 Việt Nam, vươn tầm Top 18 lợi nhuận thế giới.</p>
+  </div>
+  <div class="acc-list">
+
+    <div class="acc open fade" onclick="tog(this)">
+      <div class="acc-head">
+        <div class="acc-icon">🏢</div>
+        <div class="acc-text">
+          <div class="acc-label">Mục 1.1</div>
+          <div class="acc-title">Khái quát về Tập đoàn Thiên Long</div>
+          <div class="acc-hint">Lịch sử 40+ năm, từ xưởng bút nhỏ đến tập đoàn niêm yết HOSE mã TLG</div>
+        </div>
+        <button class="acc-toggle">▼</button>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <p>Thiên Long Group được thành lập năm <strong>1981</strong> bởi doanh nhân Cô Gia Thọ, với tiền thân là cơ sở sản xuất bút bi nhỏ tại TP.HCM. Giai đoạn đầu tập trung sản xuất bút viết phục vụ nhu cầu học tập và làm việc trong nước.</p>
+        <p>Giai đoạn <strong>2005–2007</strong>, công ty chuyển đổi thành Công ty Cổ phần Tập đoàn Thiên Long với vốn điều lệ 100 tỷ đồng. Năm <strong>2010</strong>, Thiên Long niêm yết cổ phiếu (<strong>mã TLG</strong>) trên sàn HOSE.</p>
+        <div class="callout"><strong>Vị thế hiện tại:</strong> Doanh nghiệp dẫn đầu thị trường văn phòng phẩm Việt Nam với ~60–65% thị phần bút viết, hơn 65.000 điểm bán toàn quốc, xuất khẩu tới <strong>74 quốc gia</strong> và giá trị thương hiệu đạt <strong>1.000 tỷ đồng</strong>.</div>
+        <h5>Hệ thống thương hiệu</h5>
+        <div class="tag-row">
+          <span class="tag">Thiên Long</span><span class="tag teal">Điểm 10</span><span class="tag">FlexOffice</span><span class="tag teal">Bizner</span><span class="tag green">Colokit</span>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc fade" onclick="tog(this)">
+      <div class="acc-head">
+        <div class="acc-icon">📊</div>
+        <div class="acc-text">
+          <div class="acc-label">Mục 1.2</div>
+          <div class="acc-title">Vị Thế Cạnh Tranh — 5 Trụ Cột Sức Mạnh</div>
+          <div class="acc-hint">Thương hiệu · Tài chính · Phân phối · R&amp;D · ESG</div>
+        </div>
+        <button class="acc-toggle">▼</button>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="mini-kpi-row">
+          <div class="mini-kpi"><div class="n">1.000<span style="font-size:.85rem">tỷ</span></div><div class="l">Giá trị thương hiệu (Brand Finance)</div></div>
+          <div class="mini-kpi"><div class="n teal">Top 18</div><div class="l">Lợi nhuận ngành VP phẩm thế giới</div></div>
+          <div class="mini-kpi"><div class="n">61%</div><div class="l">Học sinh thường xuyên dùng Thiên Long</div></div>
+        </div>
+        <h5>Năng lực tài chính 2024</h5>
+        <div class="callout"><strong>Năm 2024 đạt kết quả cao nhất lịch sử.</strong> Doanh thu TMĐT tăng <strong>2.6×</strong>, vốn hóa thị trường đạt <strong>5.697 tỷ đồng</strong> (+42%), lợi nhuận sau thuế tăng 28.6% lên 461 tỷ đồng.</div>
+        <h5>Mạng lưới phân phối</h5>
+        <p>Hơn <strong>100.000</strong> điểm bán lẻ nội địa. Doanh thu Amazon Mỹ tăng <strong>121%</strong>. Rót vốn <strong>2,8 triệu USD</strong> vào thị trường Philippines.</p>
+        <h5>R&amp;D &amp; Tự động hóa</h5>
+        <p><strong>83 sản phẩm mới</strong> ra mắt năm 2024. Tự động hóa nhà máy đạt <strong>66–78%</strong>. Tiên phong ứng dụng AI vào quản trị doanh nghiệp.</p>
+        <h5>ESG — Phát triển bền vững</h5>
+        <p>Dòng <strong>ECO-Style</strong> sử dụng 65% vật liệu thân thiện môi trường. Top 50 Doanh nghiệp Phát triển Bền vững tiêu biểu Việt Nam.</p>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PHẦN 2 ══ -->
+<section class="content">
+  <div class="sec-header fade">
+    <div class="sec-part" style="border-left-color:var(--teal)"><span class="num" style="color:var(--teal)">Phần 02 · Chiến lược sản phẩm</span></div>
+    <h2 class="sec-title">Chiến Lược Sản Phẩm Bút Bi Thiên Long</h2>
+    <p class="sec-desc">Phân tích theo mô hình 3 cấp độ của Philip Kotler và các chiến lược cải tiến thiết kế, vật liệu xanh và bao bì sáng tạo.</p>
+  </div>
+  <div class="acc-list">
+
+    <div class="acc open fade" onclick="tog(this)">
+      <div class="acc-head">
+        <div class="acc-icon teal">🔵</div>
+        <div class="acc-text">
+          <div class="acc-label teal">Mục 2.1</div>
+          <div class="acc-title">Mô Hình 3 Cấp Độ Sản Phẩm (Philip Kotler)</div>
+          <div class="acc-hint">Cốt lõi → Hiện thực → Bổ sung: phân tích bút bi Thiên Long</div>
+        </div>
+        <button class="acc-toggle">▼</button>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <div class="callout teal"><strong>🎯 Cấp độ 1 — Sản phẩm CỐT LÕI:</strong> Giải pháp ghi chép tiện lợi phục vụ học tập và làm việc hằng ngày. Chất lượng ổn định, mức giá phù hợp cho mọi đối tượng.</div>
+        <div class="callout"><strong>📦 Cấp độ 2 — Sản phẩm HIỆN THỰC:</strong> Đạt chuẩn ISO 9001 · Viên bi 0.5mm, nét đều không lem · Chiều dài nét viết &gt;1.600m · Đa dạng: TL-027, FlexOffice, Eco-Style, Bizner · Grip cao su chống mỏi tay khi viết lâu.</div>
+        <div class="callout green"><strong>🎁 Cấp độ 3 — Sản phẩm BỔ SUNG:</strong> 65.000+ điểm bán · Shopee, TikTok Shop · Sự kiện sáng tạo học sinh · Tích điểm đổi quà · Hotline tư vấn · Đổi trả sản phẩm lỗi · Hỗ trợ B2B.</div>
+      </div></div>
+    </div>
+
+    <div class="acc fade" onclick="tog(this)">
+      <div class="acc-head">
+        <div class="acc-icon teal">🎨</div>
+        <div class="acc-text">
+          <div class="acc-label teal">Mục 2.2</div>
+          <div class="acc-title">Chiến Lược Cải Tiến Kiểu Dáng &amp; Bao Bì</div>
+          <div class="acc-hint">Thiết kế hiện đại · Vật liệu xanh · Creative Kit</div>
+        </div>
+        <button class="acc-toggle">▼</button>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <h5>Cải tiến kiểu dáng theo hướng hiện đại</h5>
+        <table class="data-table">
+          <thead><tr><th>Dòng sản phẩm</th><th>Đặc điểm thiết kế</th><th>Đối tượng</th></tr></thead>
+          <tbody>
+            <tr><td><strong>FlexOffice FO-026</strong></td><td>Trẻ trung, công thái học, màu đa dạng</td><td>HS, SV, nhân viên VP</td></tr>
+            <tr><td><strong>HOSHI</strong></td><td>Tối giản kiểu Nhật, phân khúc trung-cao</td><td>Người đi làm yêu thiết kế</td></tr>
+            <tr><td><strong>Eco Style</strong></td><td>Vật liệu sinh học, thân thiện MT</td><td>Người tiêu dùng xanh</td></tr>
+            <tr><td><strong>"Tiếp sức mùa thi"</strong></td><td>Bộ giải pháp học tập trọn bộ</td><td>Học sinh kỳ thi</td></tr>
+          </tbody>
+        </table>
+
+        <table class="data-table">
+          <thead><tr><th>Sản phẩm Eco</th><th>Vật liệu thay thế</th><th>Tỷ lệ</th><th>Ý nghĩa môi trường</th></tr></thead>
+          <tbody>
+            <tr><td><strong>TL-037/ECO</strong></td><td>Bột đá vôi tự nhiên</td><td>55–65%</td><td>Giảm nhựa nguyên sinh</td></tr>
+            <tr><td><strong>TL-038/ECO</strong></td><td>Vỏ cám trấu</td><td>30–35%</td><td>Tận dụng phụ phẩm nông nghiệp</td></tr>
+            <tr><td><strong>Eco khác</strong></td><td>Nhựa sinh học / tái chế</td><td>Một phần</td><td>Giảm rác thải nhựa</td></tr>
+          </tbody>
+        </table>
+        <div class="callout teal"><strong>Cuộc thi "Color Up Your Idea":</strong> Thiên Long tổ chức thi thiết kế bao bì toàn quốc, mời sinh viên và người yêu thiết kế đóng góp ý tưởng — làm mới hình ảnh thương hiệu và cập nhật xu hướng hiện đại.</div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- KPI STRIP -->
+<div class="kpi-strip fade">
+  <div class="kpi-strip-head">
+    <div class="sec-part"><span class="num">Kết quả kinh doanh 2024</span></div>
+    <h2 class="sec-title">Năm 2024 — Kỷ Lục Cao Nhất Lịch Sử</h2>
+    <p class="sec-desc">Minh chứng thuyết phục cho hiệu quả của chiến lược sản phẩm được thực thi xuất sắc.</p>
+  </div>
+  <div class="kpi-cards">
+    <div class="kpi-card"><div class="k-ico">💰</div><div class="k-num">3.759 <span>tỷ đồng</span></div><div class="k-badge">▲ 8.6%</div><div class="k-lbl">Doanh thu thuần hợp nhất — tăng trưởng năm thứ 5 liên tiếp</div></div>
+    <div class="kpi-card"><div class="k-ico">📊</div><div class="k-num">461 <span>tỷ đồng</span></div><div class="k-badge">▲ 28.6%</div><div class="k-lbl">Lợi nhuận sau thuế — cao nhất lịch sử Tập đoàn</div></div>
+    <div class="kpi-card"><div class="k-ico">🛒</div><div class="k-num">×2.6</div><div class="k-badge">▲ Đột phá</div><div class="k-lbl">Tăng trưởng TMĐT — dẫn đầu ngành sách &amp; VP phẩm online</div></div>
+    <div class="kpi-card"><div class="k-ico">🌍</div><div class="k-num">1.000 <span>tỷ</span></div><div class="k-badge">20% DT</div><div class="k-lbl">Doanh thu quốc tế — xuất khẩu 74 quốc gia &amp; vùng lãnh thổ</div></div>
+    <div class="kpi-card"><div class="k-ico">🏪</div><div class="k-num">+121<span>%</span></div><div class="k-badge">Amazon Mỹ</div><div class="k-lbl">Doanh thu kênh Amazon tại Mỹ tăng vọt — chiến lược quốc tế phát huy</div></div>
+    <div class="kpi-card"><div class="k-ico">🔬</div><div class="k-num">83</div><div class="k-badge">Sản phẩm mới</div><div class="k-lbl">Ra mắt trong năm 2024 — năng lực R&amp;D vượt trội đối thủ</div></div>
+  </div>
+</div>
+
+<!-- ══ PHẦN 3 ══ -->
+<section class="content alt">
+  <div class="sec-header fade">
+    <div class="sec-part" style="border-left-color:var(--green)"><span class="num" style="color:var(--green)">Phần 03 · Tác động</span></div>
+    <h2 class="sec-title">Tác Động Đến Cạnh Tranh &amp; Tăng Trưởng</h2>
+    <p class="sec-desc">Từ sản xuất tự chủ, phòng thủ thị phần bằng danh mục sản phẩm đến chiến lược hiện đại hóa và toàn cầu hóa.</p>
+  </div>
+  <div class="acc-list">
+
+    <div class="acc open fade" onclick="tog(this)">
+      <div class="acc-head">
+        <div class="acc-icon green">⚙️</div>
+        <div class="acc-text">
+          <div class="acc-label green">Mục 3.1</div>
+          <div class="acc-title">Lợi Thế Cạnh Tranh Từ Sản Xuất</div>
+          <div class="acc-hint">R&amp;D tự chủ · Tự động hóa 81% · Kiểm soát chất lượng cấp micromet</div>
+        </div>
+        <button class="acc-toggle">▼</button>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <h5>R&amp;D — Chất lượng đồng đều &amp; độ tin cậy</h5>
+        <p>Khác với đối thủ chọn gia công lắp ráp, Thiên Long <strong>tự chủ hoàn toàn công nghệ lõi</strong>: tự chế tạo khuôn mẫu chính xác cao, sản xuất đầu bút bi (Tip) và tinh chỉnh công thức mực phù hợp khí hậu nóng ẩm Việt Nam. Kiểm soát dung sai ở mức <strong>micromet</strong> → hàng tỷ cây bút đều cho trải nghiệm viết đồng nhất.</p>
+        <div class="callout green">Rào cản vô hình mà các đối thủ ngoại nhập (Deli, M&amp;G) <strong>khó lòng sao chép</strong> — đây là nguồn gốc sự tin tưởng suốt 40 năm từ người tiêu dùng Việt.</div>
+        <h5>Tự động hóa cao — Rào cản chi phí</h5>
+        <p>Tỷ lệ tự động hóa nhà máy đạt <strong>81%</strong> (cuối 2023), kết hợp hệ thống MES và SAP. Lợi thế quy mô duy trì <strong>biên lợi nhuận gộp trên 40%</strong>.</p>
+        <div class="callout"><strong>Kết quả:</strong> Bút TL-027 chỉ <strong>4.000–5.000 VNĐ</strong> nhưng chất lượng ngang hàng Nhật, Đức → triệt tiêu cơ hội thâm nhập của hàng giá rẻ.</div>
+      </div></div>
+    </div>
+
+    <div class="acc fade" onclick="tog(this)">
+      <div class="acc-head">
+        <div class="acc-icon green">🛡️</div>
+        <div class="acc-text">
+          <div class="acc-label green">Mục 3.2</div>
+          <div class="acc-title">Chiến Lược Bảo Vệ Thị Phần</div>
+          <div class="acc-hint">Danh mục sản phẩm như "vũ khí" phòng thủ trước Deli, M&amp;G, Pentel</div>
+        </div>
+        <button class="acc-toggle">▼</button>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <h5>Phòng thủ sườn — Chiều rộng danh mục (5 thương hiệu con)</h5>
+        <div class="brand-row">
+          <div class="brand-box"><span class="b-ico">✒️</span><div class="b-name">Thiên Long</div><div class="b-seg">Bút viết phổ thông — dòng chủ lực</div></div>
+          <div class="brand-box"><span class="b-ico">📚</span><div class="b-name">Điểm 10</div><div class="b-seg">Học sinh — bảo vệ phân khúc giáo dục</div></div>
+          <div class="brand-box"><span class="b-ico">💼</span><div class="b-name">FlexOffice</div><div class="b-seg">Văn phòng, B2B &amp; xuất khẩu</div></div>
+          <div class="brand-box"><span class="b-ico">💎</span><div class="b-name">Bizner</div><div class="b-seg">Cao cấp — cạnh tranh quốc tế</div></div>
+          <div class="brand-box"><span class="b-ico">🎨</span><div class="b-name">Colokit</div><div class="b-seg">Mỹ thuật — thị trường trẻ em</div></div>
+        </div>
+        <h5>Phòng thủ phủ đầu — Chiều sâu danh mục</h5>
+        <p>Thiên Long chủ động cải tiến công thái học, nâng cấp mực và đa dạng biến thể (gel, dạ quang). Liên tục tung bộ sưu tập giới hạn mùa <strong>Back to School</strong>.</p>
+        <div class="callout green">→ Đẩy Deli, M&amp;G vào thế <strong>bám đuổi</strong> — Thiên Long chủ động thiết lập luật chơi cho toàn ngành.</div>
+      </div></div>
+    </div>
+
+    <div class="acc fade" onclick="tog(this)">
+      <div class="acc-head">
+        <div class="acc-icon green">🌱</div>
+        <div class="acc-text">
+          <div class="acc-label green">Mục 3.3</div>
+          <div class="acc-title">Chiến Lược Thúc Đẩy Tăng Trưởng</div>
+          <div class="acc-hint">Hệ sinh thái "Xanh" và toàn cầu hóa thị trường</div>
+        </div>
+        <button class="acc-toggle">▼</button>
+      </div>
+      <div class="acc-body"><div class="acc-inner">
+        <h5>Hiện đại hóa qua hệ sinh thái "Xanh"</h5>
+        <p>Đối mặt áp lực bão hòa khi đã nắm 60% thị phần nội địa, Thiên Long ra mắt dòng <strong>Eco/Reco</strong> để tái tạo chu kỳ sống sản phẩm (PLC), kích thích nhu cầu thay thế và đáp ứng tiêu chuẩn EU/Mỹ.</p>
+        <h5>Toàn cầu hóa — Mở rộng tổng cầu</h5>
+        <p><strong>FlexOffice</strong> là thương hiệu xuất khẩu chủ lực sang 74 quốc gia. Đầu tư trực tiếp <strong>2,8 triệu USD</strong> vào thị trường Philippines. Doanh thu xuất khẩu đạt <strong>1.000 tỷ đồng</strong> (20% tổng doanh thu 2024).</p>
+        <div class="callout teal"><strong>Ý nghĩa chiến lược:</strong> Toàn cầu hóa không chỉ phân tán rủi ro mà đã trở thành <strong>động lực tăng trưởng cốt lõi</strong> của Thiên Long trong thập kỷ mới.</div>
+      </div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ PHẦN 4 — KẾT LUẬN ══ -->
+<section class="content">
+  <div class="sec-header fade">
+    <div class="sec-part" style="border-left-color:#7C3AED"><span class="num" style="color:#7C3AED">Phần 04 · Kết luận</span></div>
+    <h2 class="sec-title">Kết Luận &amp; Đề Xuất Định Hướng</h2>
+    <p class="sec-desc">Tổng kết hiệu quả chiến lược sản phẩm và các định hướng phát triển trong tương lai của Tập đoàn Thiên Long.</p>
+  </div>
+  <div class="conclu-grid fade">
+    <div class="conclu-box">
+      <h4>📋 Tổng kết hiệu quả chiến lược</h4>
+      <ul>
+        <li>R&amp;D tự chủ &amp; tự động hóa 81% tạo lợi thế cạnh tranh bền vững về chất lượng và chi phí</li>
+        <li>5 thương hiệu con bao phủ toàn bộ phân khúc thị trường — phòng thủ thị phần toàn diện</li>
+        <li>Cải tiến thiết kế &amp; hệ sinh thái ECO đáp ứng xu hướng tiêu dùng xanh thế hệ mới</li>
+        <li>TMĐT tăng 2.6× — thích ứng nhanh với hành vi mua hàng số hóa</li>
+        <li>Xuất khẩu 74 quốc gia, 20% doanh thu từ quốc tế — toàn cầu hóa thành công</li>
+      </ul>
+    </div>
+    <div class="conclu-box teal-box">
+      <h4>🔭 Đề xuất định hướng tương lai</h4>
+      <ul>
+        <li>Tiếp tục đầu tư R&amp;D để cải tiến chất lượng và đón đầu xu hướng tiêu dùng mới</li>
+        <li>Đẩy mạnh dòng sản phẩm thân thiện môi trường phù hợp xu hướng ESG toàn cầu</li>
+        <li>Mở rộng thị trường quốc tế tại các thị trường tiềm năng Đông Nam Á &amp; châu Á</li>
+        <li>Ứng dụng AI &amp; công nghệ số — nâng cao năng lực cạnh tranh kỷ nguyên 4.0</li>
+        <li>Phát triển TMĐT toàn cầu (Amazon, Lazada) — xây dựng nhận diện thương hiệu quốc tế</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div style="flex:1;">
+    <div class="f-brand">THIÊN LONG GROUP — Case Study Chiến Lược Sản Phẩm</div>
+    <div class="f-sub">ĐH Kinh tế TP.HCM · Nhóm 4 · Mã học phần: 26D1MAR50301803 · 13/03/2026</div>
+    <div class="f-sub" style="margin-top:10px;">Giảng viên: <strong style="color:rgba(255,255,255,0.7)">PGS.TS Từ Văn Bình</strong> &amp; <strong style="color:rgba(255,255,255,0.7)">TS. Ngô Giang Thy</strong></div>
+  </div>
+  <div class="f-members">
+    <div class="f-members-label">Thành viên nhóm 4</div>
+    <div class="f-members-list">
+      <span>Nguyễn Thị Bảo Trâm</span>
+      <span>Trần Yến Nhi</span>
+      <span>Vũ Công Trần Hùng</span>
+      <span>Nguyễn Trung Hiếu</span>
+      <span>Trần Công Lệnh</span>
+      <span>Nguyễn Thị Thanh Thùy</span>
+      <span>Lê Ngọc Minh Thi</span>
+      <span>Nguyễn Thanh Vy</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function tog(el){
+  el.classList.toggle('open');
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('in'), i * 60);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.08});
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
